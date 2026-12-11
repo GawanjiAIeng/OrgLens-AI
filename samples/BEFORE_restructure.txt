@@ -1,0 +1,23 @@
+Kazakhtelecom-style organizational policy — FICTIONAL SAMPLE (Before)
+Version: 2025 / Synthetic demonstration only
+
+Department: IT Operations
+Section 1 — Infrastructure and Security
+- Manage cybersecurity controls and security incident response for corporate systems.
+- Maintain employee access rights and privileged access approvals.
+- Monitor core network performance and resolve network outages.
+- Maintain data backups and recovery procedures.
+
+Department: Procurement
+Section 2 — Contracts and Vendors
+- Manage supplier contracts and vendor performance reviews.
+- Coordinate procurement budget planning and quarterly spend reporting.
+
+Department: Customer Experience
+Section 3 — Service Operations
+- Resolve customer complaints and track service quality indicators.
+- Monitor service level agreements for corporate customers.
+
+Department: Human Resources
+Section 4 — People Operations
+- Manage employee onboarding and staff training records.
