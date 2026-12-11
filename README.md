@@ -80,7 +80,40 @@ The same standard-library test suite runs automatically on pushes and pull reque
 
 ## Architecture
 
-Browser file upload → local `/api/analyze` → text extraction → department/duty parsing → lexical matching → change detection → evidence-linked JSON → UI + HTML / JSON export.
+The complete analysis runs locally. GitHub renders the Mermaid flowchart below directly in this README.
+
+```mermaid
+flowchart LR
+    subgraph Browser["Browser"]
+        UI["OrgLens UI<br/>Upload documents · load demo"]
+        Review["Review findings<br/>Filter · export JSON / HTML"]
+    end
+
+    subgraph LocalApp["Local app · 127.0.0.1"]
+        Web["Python HTTP server<br/>server.py"]
+        Validate["Validate request<br/>Decode uploaded files"]
+        Extract["Extract document text<br/>TXT · MD · DOCX · PDF"]
+        Analyze["Analyze responsibilities<br/>Departments · duties · lexical matching"]
+        Evidence["Build evidence-linked report<br/>Change categories · excerpts · line references"]
+        Response["Return JSON report"]
+    end
+
+    Samples[("Fictional demo documents<br/>samples/")]
+    Ollama["Optional local Ollama<br/>127.0.0.1:11434"]
+
+    UI -->|"GET /"| Web
+    UI -->|"GET /api/samples"| Web
+    Web <-->|"Read sample text"| Samples
+    Web -->|"Demo documents"| UI
+    UI -->|"POST /api/analyze<br/>Two documents + LLM option"| Web
+    Web --> Validate --> Extract --> Analyze --> Evidence
+    Evidence -->|"LLM disabled"| Response
+    Evidence -->|"LLM enabled"| Ollama
+    Ollama -->|"Reviewer questions only"| Response
+    Response --> Review
+```
+
+Uploaded file bytes are processed in server memory and are not saved or sent to third-party APIs. If enabled, Ollama receives short evidence excerpts over localhost and may add reviewer questions to existing findings; it cannot create findings or citations. If Ollama is unavailable, the baseline report is retained.
 
 ### API
 
